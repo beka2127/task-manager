@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simple Task Manager</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <header><h1>Simple Task Manager</h1></header>
+
+  <main id="main">
+    <!-- Login -->
+    <section id="login-section" class="card">
+      <h2>Login</h2>
+      <label>Username <input id="login-username" /></label>
+      <label>Password <input id="login-password" type="password" /></label>
+      <div style="display:flex;gap:.5rem;">
+        <button id="btn-login">Login</button>
+        <button id="btn-reset-sample">Reset sample data</button>
+      </div>
+      <p class="muted">Sample accounts: <strong>admin / admin</strong> and <strong>user1 / pass1</strong></p>
+    </section>
+
+    <!-- Dashboard (hidden until login) -->
+    <section id="dashboard" class="hidden">
+
+      <div id="topbar" class="card">
+        <div id="welcome"></div>
+        <div class="top-actions">
+          <button id="btn-logout">Logout</button>
+        </div>
+      </div>
+
+      <div id="content-grid">
+        <!-- Admin panels -->
+        <div id="admin-panels" class="hidden">
+          <div class="card">
+            <h3>Users</h3>
+            <div id="users-wrap"></div>
+            <h4>Add user</h4>
+            <label>Username <input id="new-username" /></label>
+            <label>Password <input id="new-password" type="password" /></label>
+            <label>Role
+              <select id="new-role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <button id="btn-add-user">Add user</button>
+          </div>
+
+          <div class="card">
+            <h3>Tasks</h3>
+            <div id="tasks-wrap"></div>
+            <h4>Add task</h4>
+            <label>Task name <input id="new-task-name" /></label>
+            <label>Assign to (username) <input id="new-task-assigned" /></label>
+            <label>Status
+              <select id="new-task-status">
+                <option value="todo">To do</option>
+                <option value="inprogress">In progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="new-task-editable" /> Allow assigned user to change status</label>
+            <button id="btn-add-task">Add task</button>
+          </div>
+
+          <div class="card">
+            <h3>Activity Log</h3>
+            <div id="log-wrap" class="log"></div>
+            <button id="btn-clear-log">Clear log</button>
+          </div>
+        </div>
+
+        <!-- User panels -->
+        <div id="user-panel" class="hidden card">
+          <h3>Your Tasks</h3>
+          <div id="user-tasks-wrap"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <small>Local demo - data stored in browser localStorage. No server required.</small>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
